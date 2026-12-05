@@ -4,7 +4,7 @@ plugins {
     kotlin("plugin.spring") version "2.4.21"
     id("org.springframework.boot") version "4.2.0"
     id("info.solidsoft.pitest") version "1.19.0"
-    id("dev.detekt") version "2.0.0-alpha.6"
+    id("dev.detekt") version "2.0.0-alpha.7"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
 }
 
