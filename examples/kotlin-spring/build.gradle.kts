@@ -1,7 +1,7 @@
 // docs/testing/02-1-types-and-pbt.md と docs/testing/02-2-execution-and-mutation.md のサンプルコードを実際にコンパイル・実行して検証するための最小プロジェクト。
 plugins {
-    kotlin("jvm") version "2.4.21" // Spring Boot 4.1.2 の BOM（2.3 系）より新しい。kotlin-reflect / stdlib は 2.4.21 に揃うことを確認済み
-    kotlin("plugin.spring") version "2.4.21"
+    kotlin("jvm") version "2.5.0" // Spring Boot 4.1.2 の BOM（2.3 系）より新しい。kotlin-reflect / stdlib は 2.5.0 に揃うことを確認済み
+    kotlin("plugin.spring") version "2.5.0"
     id("org.springframework.boot") version "4.2.0"
     id("info.solidsoft.pitest") version "1.19.0"
     id("dev.detekt") version "2.0.0-alpha.6"
@@ -75,7 +75,7 @@ testing {
                 implementation("org.testcontainers:testcontainers-junit-jupiter")
                 implementation("org.testcontainers:testcontainers-mysql")
                 // Playwright for Java。Spring Boot の BOM の管理外なのでバージョンを明示する（Maven Central の最新リリース）
-                implementation("com.microsoft.playwright:playwright:1.65.1")
+                implementation("com.microsoft.playwright:playwright:1.65.2")
             }
         }
     }
