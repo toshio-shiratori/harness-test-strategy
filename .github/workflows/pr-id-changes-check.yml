@@ -18,7 +18,7 @@ jobs:
         with:
           # 過去に使った ID を履歴から集める。履歴が浅いと使い回しを検出できないので、スクリプトは浅い履歴を失敗にする
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
       # 本文と SHA は信頼できない入力なので、式展開ではなく環境変数で渡す
