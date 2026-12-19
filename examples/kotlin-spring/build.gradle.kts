@@ -75,7 +75,7 @@ testing {
                 implementation("org.testcontainers:testcontainers-junit-jupiter")
                 implementation("org.testcontainers:testcontainers-mysql")
                 // Playwright for Java。Spring Boot の BOM の管理外なのでバージョンを明示する（Maven Central の最新リリース）
-                implementation("com.microsoft.playwright:playwright:1.65.2")
+                implementation("com.microsoft.playwright:playwright:1.66.0")
             }
         }
     }
