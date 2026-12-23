@@ -20,7 +20,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
       # 全体ミューテーション。閾値は夜間用の 70%（02-2 §2.1）
       - run: ./gradlew pitest -Ppitest.threshold=70
       # ドメイン層だけのミューテーション（サンプルの examples/kotlin-spring/docs/02-2.md §2.4）。全体の結果の成否によらず実行する。レポートは別ディレクトリ（pitest-domain）に出る
@@ -64,5 +64,5 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
       - run: ./gradlew test -Pproptest.iterations=10000
