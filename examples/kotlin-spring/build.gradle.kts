@@ -2,7 +2,7 @@
 plugins {
     kotlin("jvm") version "2.5.0" // Spring Boot 4.1.2 の BOM（2.3 系）より新しい。kotlin-reflect / stdlib は 2.5.0 に揃うことを確認済み
     kotlin("plugin.spring") version "2.5.0"
-    id("org.springframework.boot") version "4.2.0"
+    id("org.springframework.boot") version "4.2.1"
     id("info.solidsoft.pitest") version "1.19.0"
     id("dev.detekt") version "2.0.0-alpha.8"
     id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
@@ -35,9 +35,9 @@ dependencies {
     runtimeOnly("com.mysql:mysql-connector-j")
 
     // 層1（src/test）は Spring・Docker を使わない純粋なテスト。Spring を起動するテストは integrationTest（下の testing ブロック）に置く
-    testImplementation("io.kotest:kotest-runner-junit5:6.2.7")
-    testImplementation("io.kotest:kotest-assertions-core:6.2.7")
-    testImplementation("io.kotest:kotest-property:6.2.7")
+    testImplementation("io.kotest:kotest-runner-junit5:6.3.0")
+    testImplementation("io.kotest:kotest-assertions-core:6.3.0")
+    testImplementation("io.kotest:kotest-property:6.3.0")
     testImplementation("com.lemonappdev:konsist:0.18.1")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -53,7 +53,7 @@ testing {
                 implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
                 implementation("org.springframework.boot:spring-boot-starter-test")
                 implementation("org.springframework.boot:spring-boot-starter-webmvc-test") // @WebMvcTest / RestTestClient
-                implementation("io.kotest:kotest-assertions-core:6.2.7")
+                implementation("io.kotest:kotest-assertions-core:6.3.0")
                 // DB を含む Integration: Testcontainers で MySQL を起動する。バージョンは Spring Boot の BOM（Testcontainers 2.x）が管理する
                 implementation("org.springframework.boot:spring-boot-starter-jdbc")
                 implementation("org.flywaydb:flyway-core") // テストごとにスキーマを作り直す（clean / migrate）
@@ -70,12 +70,12 @@ testing {
                 implementation(project())
                 implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
                 implementation("org.springframework.boot:spring-boot-starter-test")
-                implementation("io.kotest:kotest-assertions-core:6.2.7")
+                implementation("io.kotest:kotest-assertions-core:6.3.0")
                 implementation("org.springframework.boot:spring-boot-testcontainers")
                 implementation("org.testcontainers:testcontainers-junit-jupiter")
                 implementation("org.testcontainers:testcontainers-mysql")
                 // Playwright for Java。Spring Boot の BOM の管理外なのでバージョンを明示する（Maven Central の最新リリース）
-                implementation("com.microsoft.playwright:playwright:1.66.0")
+                implementation("com.microsoft.playwright:playwright:1.66.1")
             }
         }
     }
